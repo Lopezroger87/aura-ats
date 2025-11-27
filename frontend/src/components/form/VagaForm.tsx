@@ -82,6 +82,13 @@ const VagaForm: React.FC<VagaFormProps> = ({
     defaultValue: initialValues?.categoria,
   });
 
+  const salario = useWatch({
+    control,
+    name: 'salario',
+    defaultValue: initialValues?.salario,
+  });
+
+
   // Observa o tipo de local de trabalho
   const tipoLocalTrabalhoWatch = useWatch({
     control,
@@ -142,9 +149,9 @@ const VagaForm: React.FC<VagaFormProps> = ({
             initialValuesProps={
               initialValues?.cliente
                 ? {
-                    empresa: { ...initialValues?.cliente?.empresa },
-                    clienteId: initialValues?.clienteId,
-                  }
+                  empresa: { ...initialValues?.cliente?.empresa },
+                  clienteId: initialValues?.clienteId,
+                }
                 : null
             }
             showInput={!initialValues?.clienteId}
@@ -180,7 +187,10 @@ const VagaForm: React.FC<VagaFormProps> = ({
             name="salario"
             register={register}
             label="Salário"
-            inputProps={{ type: 'number', step: '0.01' }}
+          
+
+            inputProps={{ step: '0.01' }}
+            maskProps={{ mask: salario?.length == 4 ? "R$ 0.000" : "000000000000000000000000000000" }}
           />
         )}
 
